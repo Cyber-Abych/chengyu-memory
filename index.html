@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <title>成语 — учим образами</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="На главную">
+          <span class="brand-mark">成</span>
+          <span>成语<span class="brand-subtitle">учим образами</span></span>
+        </a>
+        <div class="header-actions">
+          <span class="collection-label" id="cloud-status">ЛОКАЛЬНЫЙ РЕЖИМ</span>
+          <span class="account-email" id="account-email" hidden></span>
+          <button class="header-button" id="login-button" type="button" hidden>Вход владельца</button>
+          <button class="header-button is-primary" id="add-button" type="button" hidden>＋ Добавить 成语</button>
+          <button class="header-button" id="logout-button" type="button" hidden>Выйти</button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">КИТАЙСКИЕ ИДИОМЫ</p>
+        <h1 id="page-title">Запоминай <span>картинкой.</span></h1>
+        <p class="intro-copy">Нажми на карточку: короткая история поможет удержать 成语 в памяти.</p>
+        <p class="app-message" id="app-message" role="status" aria-live="polite" hidden></p>
+        <div class="progress" aria-live="polite">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="progress-text">Новое: 5 · Повторить: 0 · Запомнил: 0</span>
+          <button class="reset-button" id="reset-progress" type="button">Сбросить прогресс</button>
+        </div>
+      </section>
+
+      <nav class="filters" aria-label="Фильтр выражений">
+        <button class="filter-button is-active" type="button" data-filter="new" aria-pressed="true">
+          Новое <span class="filter-count" data-count="new">5</span>
+        </button>
+        <button class="filter-button" type="button" data-filter="review" aria-pressed="false">
+          Нужно повторить <span class="filter-count" data-count="review">0</span>
+        </button>
+        <button class="filter-button" type="button" data-filter="learned" aria-pressed="false">
+          Запомнил <span class="filter-count" data-count="learned">0</span>
+        </button>
+      </nav>
+
+      <section class="cards" id="cards" aria-label="Карточки 成语"></section>
+      <p class="empty-state" id="empty-state" hidden>В этой категории пока нет выражений.</p>
+
+      <footer class="footer">
+        <span>Новые → запомнил → повтор через неделю.</span>
+        <span>Подсказка: сначала вспомни картинку, потом значение.</span>
+      </footer>
+    </main>
+
+    <dialog class="dialog" id="login-dialog" aria-labelledby="login-title">
+      <form class="dialog-form" id="login-form" method="dialog">
+        <p class="eyebrow">ДОСТУП ВЛАДЕЛЬЦА</p>
+        <h2 id="login-title">Войти в сборник</h2>
+        <p class="dialog-copy">Отправим ссылку для входа на вашу почту.</p>
+        <label class="form-field">
+          <span>Электронная почта</span>
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="header-button" type="button" data-close-dialog="login-dialog">Отмена</button>
+          <button class="header-button is-primary" type="submit">Отправить ссылку</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="entry-dialog" aria-labelledby="entry-title">
+      <form class="dialog-form" id="entry-form">
+        <p class="eyebrow">НОВОЕ ВЫРАЖЕНИЕ</p>
+        <h2 id="entry-title">Добавить 成语</h2>
+        <label class="form-field">
+          <span>成语</span>
+          <input name="chengyu" lang="zh" required minlength="2" maxlength="16" placeholder="Например, 一举两得">
+        </label>
+        <label class="form-field">
+          <span>Пиньинь</span>
+          <input name="pinyin" required maxlength="100" placeholder="yī jǔ liǎng dé">
+        </label>
+        <label class="form-field">
+          <span>Короткое значение</span>
+          <input name="meaning" required maxlength="200" placeholder="Одним делом получить две выгоды">
+        </label>
+        <label class="form-field">
+          <span>Ассоциация для памяти</span>
+          <textarea name="memory" required maxlength="240" rows="2" placeholder="Один взмах — и поймал сразу две рыбки."></textarea>
+        </label>
+        <label class="form-field">
+          <span>Визуальная подсказка (эмодзи)</span>
+          <input name="image" maxlength="16" placeholder="🎣🐟🐟">
+        </label>
+        <p class="form-message" id="entry-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="header-button" type="button" data-close-dialog="entry-dialog">Отмена</button>
+          <button class="header-button is-primary" type="submit">Добавить выражение</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
